@@ -1,0 +1,97 @@
+/* ============================================================
+   מנוע דו-לשוני + נגישות — עיצוב משותף (drop-in).
+   נטען אחרי style.css. משתמש במשתני המותג (--indigo, --cream, ...).
+   עיצוב כהה באתר ההזמנות מופעל ע"י body.theme-dark.
+   ============================================================ */
+
+/* ---- פוקוס נראה למקלדת ---- */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, details:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
+  outline:3px solid var(--teal); outline-offset:2px; border-radius:6px;
+}
+
+/* ---- דילוג לתוכן ---- */
+.a11y-skip{ position:fixed; top:-60px; inset-inline-start:12px; z-index:300; background:var(--indigo); color:#fff;
+  padding:12px 18px; border-radius:0 0 12px 12px; font-weight:800; font-size:16px; transition:top .18s; }
+.a11y-skip:focus{ top:0; outline:3px solid var(--gold); outline-offset:2px; }
+
+/* ---- כפתורי נאב: שפה + נגישות ---- */
+.lang-btn, .a11y-btn{ width:42px; height:42px; border-radius:50%; background:var(--cream-2); color:var(--indigo);
+  display:flex; align-items:center; justify-content:center; line-height:1; flex:0 0 auto; border:0; cursor:pointer; padding:0; }
+.lang-btn{ font-weight:800; font-size:15px; letter-spacing:.02em; }
+.a11y-btn svg{ fill:var(--indigo); }
+.lang-btn:active, .a11y-btn:active{ transform:scale(.92); }
+.lang-btn:hover, .a11y-btn:hover{ filter:brightness(.97); }
+body.theme-dark .lang-btn, body.theme-dark .a11y-btn{ background:#24264a; color:#E9E7FB; }
+body.theme-dark .a11y-btn svg{ fill:#E9E7FB; }
+
+/* ---- תפריט נגישות ---- */
+.a11y-menu{ position:fixed; top:64px; inset-inline-end:12px; z-index:260; width:min(300px,calc(100vw - 24px));
+  background:#fff; color:var(--ink); border:1px solid var(--cream-2); border-radius:18px;
+  box-shadow:var(--shadow-pop); padding:14px; }
+.a11y-menu[hidden]{ display:none; }
+.a11y-menu-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.a11y-menu-head b{ font-family:var(--font-head); font-size:19px; color:var(--indigo); }
+.a11y-menu-x{ width:32px; height:32px; border-radius:50%; background:var(--cream-2); color:var(--indigo); font-size:22px; line-height:1; border:0; cursor:pointer; }
+.a11y-menu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.a11y-opt{ border:1.5px solid var(--cream-2); background:#fff; color:var(--ink); border-radius:12px;
+  padding:12px 10px; font:inherit; font-weight:700; font-size:14.5px; min-height:48px; text-align:center; transition:.15s; cursor:pointer; }
+.a11y-opt:hover{ border-color:var(--indigo); }
+.a11y-opt.on{ background:var(--indigo); color:#fff; border-color:var(--indigo); }
+.a11y-opt.on::before{ content:"✓ "; }
+.a11y-menu-foot{ display:flex; gap:8px; margin-top:12px; }
+.a11y-reset, .a11y-stmt-link{ flex:1; border:0; background:var(--cream-2); color:var(--indigo); border-radius:10px;
+  padding:11px 8px; font:inherit; font-weight:700; font-size:13.5px; cursor:pointer; }
+.a11y-stmt-link{ background:transparent; text-decoration:underline; }
+body.theme-dark .a11y-menu{ background:#202240; border-color:#2c2e55; color:#ECE9DD; }
+body.theme-dark .a11y-menu-head b{ color:#fff; }
+body.theme-dark .a11y-opt{ background:#14152a; color:#ECE9DD; border-color:#36375e; }
+body.theme-dark .a11y-opt.on{ background:#4b4da0; border-color:#4b4da0; color:#fff; }
+body.theme-dark .a11y-menu-x, body.theme-dark .a11y-reset{ background:#36375e; color:#ECE9DD; }
+body.theme-dark .a11y-stmt-link{ color:#C9CAF2; }
+
+/* ---- הצהרת נגישות ---- */
+.a11y-stmt-ov{ position:fixed; inset:0; z-index:280; background:rgba(27,42,74,.6); display:flex;
+  align-items:center; justify-content:center; padding:16px; }
+.a11y-stmt-ov[hidden]{ display:none; }
+.a11y-stmt{ position:relative; background:var(--cream); color:var(--ink); width:min(620px,100%);
+  max-height:88vh; overflow-y:auto; border-radius:22px; padding:28px 24px; box-shadow:var(--shadow-pop); }
+.a11y-stmt-x{ position:absolute; top:12px; inset-inline-start:14px; width:40px; height:40px; border-radius:50%;
+  background:var(--cream-2); color:var(--indigo); font-size:26px; line-height:1; border:0; cursor:pointer; }
+.a11y-stmt h2{ font-family:var(--font-head); font-size:27px; color:var(--indigo); margin-bottom:4px; padding-inline-end:40px; }
+.a11y-stmt-date{ font-size:13px; color:var(--muted); margin-bottom:16px; }
+.a11y-stmt-body p{ font-size:15.5px; line-height:1.7; color:var(--ink); margin-bottom:12px; }
+.a11y-stmt-contact{ background:#fff; border:1px solid var(--cream-2); border-radius:16px; padding:18px; margin-top:8px; }
+.a11y-stmt-contact b{ font-family:var(--font-head); font-size:19px; color:var(--indigo); }
+.a11y-stmt-contact p{ font-size:14.5px; color:var(--muted); margin:6px 0 12px; }
+.a11y-stmt-links{ display:flex; flex-direction:column; gap:8px; }
+.a11y-stmt-links a{ color:var(--teal); font-weight:700; font-size:16px; text-decoration:underline; }
+body.theme-dark .a11y-stmt{ background:#202240; color:#ECE9DD; }
+body.theme-dark .a11y-stmt h2, body.theme-dark .a11y-stmt-contact b{ color:#fff; }
+body.theme-dark .a11y-stmt-body p{ color:#ECE9DD; }
+body.theme-dark .a11y-stmt-contact{ background:#14152a; border-color:#2c2e55; }
+
+/* ============================================================
+   מצבי נגישות (classes על html)
+   ============================================================ */
+
+/* ניגודיות גבוהה */
+html.a11y-contrast{ --muted:#3a3c52!important; }
+html.a11y-contrast body{ color:#111; }
+html.a11y-contrast .card, html.a11y-contrast .why-card, html.a11y-contrast .service,
+html.a11y-contrast .club-card, html.a11y-contrast .reviews-box, html.a11y-contrast .occ-toggle,
+html.a11y-contrast .a11y-menu, html.a11y-contrast .map-box{ border:2px solid #111!important; }
+html.a11y-contrast .btn-ghost{ border-width:3px!important; }
+html.a11y-contrast .sub, html.a11y-contrast .hero .sub{ opacity:1!important; }
+html.a11y-contrast body.theme-dark{ color:#fff; }
+
+/* הדגשת קישורים */
+html.a11y-links a:not(.btn):not(.qn-chip), html.a11y-links summary{ text-decoration:underline!important; text-underline-offset:3px; }
+html.a11y-links a:not(.btn):not(.qn-chip){ outline:1px dotted currentColor; outline-offset:2px; }
+
+/* גופן קריא */
+html.a11y-readable, html.a11y-readable *{ font-family:Arial,"Heebo","Assistant",sans-serif!important; letter-spacing:.01em; }
+
+/* עצירת אנימציות */
+html.a11y-nomotion *{ animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+html.a11y-nomotion .reveal{ opacity:1!important; transform:none!important; }

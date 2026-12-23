@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* קביעת שפה/כיוון מוקדמת — למניעת הבהוב */
+(function(){try{var l=localStorage.getItem("shemtov-lang");if(l!=="he"&&l!=="en")l="he";var h=document.documentElement;h.setAttribute("lang",l);h.setAttribute("dir",l==="en"?"ltr":"rtl");}catch(e){}})();
+</script>
+<title>מעדניית שם טוב | הזמנות אונליין · אוכל ביתי לכבוד שבת · חיפה</title>
+<meta name="description" content="הזמנה ישירה ממעדניית שם טוב בחיפה — אוכל ביתי יהודי לכבוד שבת. כשר בד״ץ יורה דעה. איסוף ומשלוח לחיפה, נשר, טירת הכרמל והקריות.">
+<meta property="og:title" content="מעדניית שם טוב | הזמנות אונליין">
+<meta property="og:description" content="אוכל ביתי יהודי לכבוד שבת. הזמנה ישירה — מחיר הוגן, בלי עמלות וולט.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shemtov-deli.netlify.app/assets/logo.png">
+<link rel="icon" href="https://shemtov-deli.netlify.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&family=Heebo:wght@400;500;600;700;800;900&display=swap&subset=hebrew,latin" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="i18n-a11y.css">
+
+<!-- ====== קודי מעקב לפרסום ======
+     הדביקו כאן את הסקריפט של Meta Pixel / TikTok Pixel כשתרצו.
+     המזהים מוגדרים גם ב-content.js (tracking) כדי שהאירועים (הוספה לעגלה, הזמנה) יישלחו אוטומטית. -->
+<!-- Meta Pixel / TikTok Pixel placeholder -->
+
+</head>
+<body>
+
+<!-- תפריט עליון -->
+<nav class="nav">
+  <div class="wrap">
+    <span class="basad-nav">בס״ד</span>
+    <img class="logo" src="https://shemtov-deli.netlify.app/assets/logo.png" alt="מעדניית שם טוב">
+    <span class="spacer"></span>
+    <button class="theme-toggle" id="themeToggle" aria-label="החלפת עיצוב" title="החלפת עיצוב">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3z"/></svg>
+      <span class="tt-label">עיצוב</span>
+    </button>
+    <button class="cart-btn" id="cartBtn" aria-label="פתיחת העגלה">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M7 4h-.6a2 2 0 0 0-2 1.6L2.6 15.4A2 2 0 0 0 4.6 18H18a2 2 0 0 0 2-1.6l1.3-7A1 1 0 0 0 20.3 8H6.3"/><circle cx="9" cy="20.5" r="1.6" fill="currentColor"/><circle cx="17" cy="20.5" r="1.6" fill="currentColor"/></svg>
+      <span class="total" id="navTotal">0 ₪</span>
+      <span class="count" id="navCount" hidden>0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- סרגל ניווט מהיר (דביק) -->
+<div class="quicknav">
+  <div class="qn-scroll" id="quicknav"></div>
+</div>
+
+<!-- פתיחה -->
+<header class="hero" id="main" tabindex="-1">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <img class="hero-badatz" src="https://shemtov-deli.netlify.app/assets/badatz.svg" alt="בד״ץ יורה דעה · הרב שלמה מחפוד">
+    <span class="basad">בס״ד</span>
+    <img class="hero-logo" src="https://shemtov-deli.netlify.app/assets/logo.png" alt="מעדניית שם טוב">
+    <h1 id="heroH1">אוכל ביתי <em>עם נשמה</em></h1>
+    <p class="sub" id="heroSub"></p>
+    <div class="kashrut" id="heroKashrut"></div>
+    <div class="cta-row" id="heroCtas"></div>
+    <div class="trust" id="heroTrust" hidden></div>
+  </div>
+  <div class="domino"></div>
+</header>
+<div class="hero-band" id="heroBand">שד׳ וודג׳ווד 1, חיפה · משלוחים לחיפה, נשר, טירת הכרמל, עתלית, רכסים והקריות · איסוף עצמי מהחנות</div>
+
+<!-- עוגן למקטעים המתארגנים לפי העיצוב -->
+<div id="flow">
+
+<!-- באנר מבצעים מתחלף -->
+<section class="promo" id="promoWrap" data-flow></section>
+
+<!-- רצועת יתרון -->
+<section class="value-strip" id="valueSec" data-flow>
+  <div class="wrap" id="valueStrip"></div>
+</section>
+
+<!-- מי אנחנו / בואו לבקר -->
+<section class="wrap sec-about" id="aboutWrap" data-flow></section>
+
+<!-- למה אנחנו -->
+<section class="wrap sec-why" id="whyWrap" data-flow></section>
+
+<!-- ביקורות גוגל -->
+<section class="wrap sec-reviews" id="reviewsWrap" data-flow></section>
+
+<!-- השירותים שלנו (שבת · אירועים · עסקיות) -->
+<section class="wrap sec-services" id="servicesWrap" data-flow></section>
+
+<!-- מועדון לקוחות -->
+<section class="wrap sec-club" id="clubWrap" data-flow></section>
+
+<!-- רצועת דחיפות / מועדי הזמנה -->
+<div class="deadline" id="deadline" data-flow></div>
+
+<!-- בורר משלוח/איסוף -->
+<div class="mode-bar" id="modeBar" data-flow>
+  <div class="wrap">
+    <div class="mode-toggle">
+      <button id="mPickup" class="on" data-mode="pickup">איסוף עצמי</button>
+      <button id="mDelivery" data-mode="delivery">משלוח</button>
+    </div>
+    <div class="mode-meta" id="modeMeta"></div>
+  </div>
+</div>
+
+<!-- מסנני קטגוריות -->
+<div class="cats" id="catsBar" data-flow><div class="cats-scroll" id="cats"></div></div>
+
+<!-- ארוחת שבת הכל כלול -->
+<section class="wrap" id="mealWrap" data-flow></section>
+
+<!-- סל שבת מוכן -->
+<section class="wrap" id="bundleWrap" data-flow></section>
+
+<!-- הכי נמכרים -->
+<section class="wrap" id="bestWrap" data-flow></section>
+
+<!-- תפריט -->
+<main id="menu" class="wrap" data-flow></main>
+
+<!-- גלריה -->
+<section class="wrap" id="galleryWrap" data-flow></section>
+
+<!-- מפה וניווט -->
+<section class="wrap" id="mapWrap" data-flow></section>
+
+</div><!-- /flow -->
+
+<!-- פוטר -->
+<footer class="footer">
+  <div class="wrap">
+    <img class="logo" src="https://shemtov-deli.netlify.app/assets/logo.png" alt="מעדניית שם טוב">
+    <div class="frow" id="footRow"></div>
+    <img class="badatz" src="https://shemtov-deli.netlify.app/assets/badatz.svg" alt="בד״ץ יורה דעה">
+    <div class="copy" id="footCopy"></div>
+  </div>
+</footer>
+
+<!-- עגלה -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="עגלת קניות">
+  <header>
+    <h3>העגלה שלי</h3>
+    <button class="close" id="drawerClose" aria-label="סגירה">×</button>
+  </header>
+  <div class="items" id="cartItems"></div>
+  <footer id="cartFooter"></footer>
+</aside>
+
+<!-- צ'ק-אאוט -->
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<!-- חלון פירוט מוצר -->
+<div class="pmodal" id="pmodal" aria-hidden="true">
+  <div class="pm-sheet" id="pmSheet"></div>
+</div>
+
+<!-- לייטבוקס לגלריה -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="סגירה">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="הקודם">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="הבא">›</button>
+</div>
+
+<!-- כפתורים צפים (נוסעים עם הגלילה) -->
+<div class="fab" id="fab">
+  <a class="fab-btn fab-wa" id="fabWa" href="#" aria-label="וואטסאפ">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4a10 10 0 01-1.6-5.4C5.5 9.7 10.2 5 16 5s10.5 4.7 10.5 10.5S21.8 25.8 16 25.8zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.5 3.8 6 5.3 2.2.9 3 1 4.1.9.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span class="fab-tip">וואטסאפ</span>
+  </a>
+  <button class="fab-btn fab-order" id="fabOrder" aria-label="להזמנה">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h-.6a2 2 0 0 0-2 1.6L2.6 15.4A2 2 0 0 0 4.6 18H18a2 2 0 0 0 2-1.6l1.3-7A1 1 0 0 0 20.3 8H6.3"/><circle cx="9" cy="20.5" r="1.6" fill="currentColor"/><circle cx="17" cy="20.5" r="1.6" fill="currentColor"/></svg>
+    <span class="fab-tip">להזמנה</span>
+  </button>
+</div>
+
+<!-- בר הזמנה דביק (מובייל) -->
+<div class="orderbar" id="orderbar" hidden>
+  <button class="ob-btn" id="obBtn">
+    <span class="ob-count" id="obCount">0</span>
+    <span>לצפייה בעגלה ולהזמנה</span>
+    <span class="ob-total" id="obTotal">0 ₪</span>
+  </button>
+</div>
+
+<script src="content.js"></script>
+<script src="i18n-a11y.js"></script>
+<script src="script.js"></script>
+
+<!-- ====== הנציג הדיגיטלי "שם טוב" (צ'אט חכם מבייס) ======
+     שורה אחת שקוראת את בסיס הידע החי. לא לשנות ולא להסיר את source,
+     ולא להטמיע פעמיים באותו עמוד. -->
+<script src="https://vesper-11028d75.base44.app/functions/siteChatEmbed?source=site"></script>
+
+<!-- ====== התאמות לנציג "שם טוב" באתר: אווטר הדמות + כפתור סגירה + תווית ====== -->
+<script>
+(function(){
+  var AV = "https://shemtov-deli.netlify.app/assets/bot-avatar.png";
+  function LBL(){ return document.documentElement.lang==="en" ? "Chat with Shem Tov" : "דברו עם שם טוב"; }
+  var tag = null;
+  function relabel(){ if(tag && tag.firstChild){ tag.firstChild.nodeValue = LBL(); tag.style.direction = document.documentElement.lang==="en"?"ltr":"rtl"; } }
+  if(window.I18N && I18N.onChange) I18N.onChange(relabel);
+  function shadow(){
+    var hosts = document.querySelectorAll("body > div");
+    for (var i=0;i<hosts.length;i++){
+      var sr = hosts[i].shadowRoot;
+      if (sr && (sr.querySelector(".st-bubble") || sr.querySelector(".st-panel"))) return sr;
+    }
+    return null;
+  }
+  function makeTag(bubble){
+    if(tag) return;
+    if(!document.getElementById("st-tag-kf")){
+      var st = document.createElement("style");
+      st.id = "st-tag-kf";
+      st.textContent = "@keyframes stBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}";
+      document.head.appendChild(st);
+    }
+    tag = document.createElement("div");
+    tag.id = "st-talk-tag";
+    tag.textContent = LBL();
+    tag.style.cssText = "position:fixed;z-index:2147483646;background:#2C2E6E;color:#fff;" +
+      "font-family:'Heebo','Assistant',sans-serif;font-weight:700;font-size:13.5px;" +
+      "padding:8px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.22);" +
+      "cursor:pointer;white-space:nowrap;direction:rtl;display:none;animation:stBob 2.6s ease-in-out infinite;";
+    var tip = document.createElement("span");
+    tip.style.cssText = "position:absolute;bottom:-5px;left:20px;width:12px;height:12px;background:#2C2E6E;transform:rotate(45deg);border-radius:2px;";
+    tag.appendChild(tip);
+    relabel();
+    tag.addEventListener("click", function(e){ e.stopPropagation(); try{ bubble.click(); }catch(_){} });
+    document.body.appendChild(tag);
+  }
+  function placeTag(bubble, panel){
+    if(!tag) return;
+    var open = panel && panel.classList.contains("open");
+    var r = bubble.getBoundingClientRect();
+    if(open || !r.width){ tag.style.display = "none"; return; }
+    tag.style.display = "block";
+    tag.style.left = r.left + "px";
+    tag.style.bottom = (window.innerHeight - r.top + 10) + "px";
+  }
+  function enhance(sr){
+    if(!sr) return;
+    // 1. אווטר על הבועה הצפה
+    var bubble = sr.querySelector(".st-bubble");
+    if(bubble){
+      bubble.style.setProperty("background-image", 'url("'+AV+'")', "important");
+      bubble.style.setProperty("background-size", "cover", "important");
+      bubble.style.setProperty("background-position", "center", "important");
+    }
+    // 2. החלפת כל תמונת אווטר (בכותרת ובבועה)
+    var imgs = sr.querySelectorAll("img");
+    for (var j=0;j<imgs.length;j++){
+      var s = imgs[j].getAttribute("src") || "";
+      if (/avatar_\d+\.png/.test(s) || imgs[j].closest(".st-head")) imgs[j].src = AV;
+    }
+    // 3. כפתור סגירה בכותרת הצ'אט
+    var head = sr.querySelector(".st-head");
+    var panel = sr.querySelector(".st-panel");
+    if(head && panel && !head.querySelector(".st-xclose")){
+      var x = document.createElement("button");
+      x.className = "st-xclose";
+      x.type = "button";
+      x.setAttribute("aria-label","סגירת הצ'אט");
+      x.textContent = "×";
+      x.style.cssText = "margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 6px;opacity:.85;";
+      x.addEventListener("click", function(e){ e.stopPropagation(); panel.classList.remove("open"); });
+      head.appendChild(x);
+    }
+    // 4. תווית "דברו עם שם טוב" מעל הבועה
+    if(bubble){ makeTag(bubble); placeTag(bubble, panel); }
+  }
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var sr = shadow();
+    if(sr){
+      enhance(sr);
+      try{
+        var mo = new MutationObserver(function(){ enhance(sr); });
+        mo.observe(sr, {childList:true, subtree:true, attributes:true, attributeFilter:["class"]});
+      }catch(e){}
+      window.addEventListener("resize", function(){
+        var s2 = shadow(); if(s2){ placeTag(s2.querySelector(".st-bubble"), s2.querySelector(".st-panel")); }
+      });
+      clearInterval(iv);
+    } else if(tries > 80){ clearInterval(iv); }
+  }, 400);
+})();
+</script>
+</body>
+</html>
