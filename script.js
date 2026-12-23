@@ -980,7 +980,7 @@ window.__SHEMTOV = API;
 
 /* גיבוי: ניהול מקומי בכתובת ?admin כשאין חיבור לענן */
 if(/[?&]admin/.test(location.search) && !(window.claude&&window.claude.use)){
-  var as=document.createElement("script"); as.src="admin/admin.js"; document.body.appendChild(as);
-  var al=document.createElement("link"); al.rel="stylesheet"; al.href="admin/admin.css"; document.head.appendChild(al);
+  var as=document.createElement("script"); as.src="admin.js"; document.body.appendChild(as);
+  var al=document.createElement("link"); al.rel="stylesheet"; al.href="admin.css"; document.head.appendChild(al);
 }
 })();
