@@ -69,6 +69,15 @@ function addItem(id,q){
   if(c&&c.qty<=0) cart=cart.filter(function(x){return x.id!==id;});
   saveCart(); renderAll(); track("AddToCart",{content_name:it.name,value:it.price});
 }
+/* מעדכן שם/יחידה/מחיר/תמונה של פריטים בעגלה לפי השפה והתוכן הנוכחיים */
+function refreshCart(){
+  cart.forEach(function(c){
+    if(c.id==="pkg-shabbat"){ var m=S.shabbatMeal; if(m){ c.name=m.title; c.unit=m.unit||""; c.price=m.price; if(m.img) c.img=m.img; } return; }
+    var it=findItem(c.id); if(!it) return;
+    c.name=it.name; c.unit=it.unit||""; c.price=it.price; var im=itemImg(it); if(im) c.img=im;
+  });
+  saveCart();
+}
 function setQty(id,q){ var c=cart.filter(function(x){return x.id===id;})[0]; if(!c){ if(q>0)addItem(id,q); return;}
   c.qty=q; if(c.qty<=0) cart=cart.filter(function(x){return x.id!==id;}); saveCart(); renderAll(); }
 
@@ -472,6 +481,7 @@ function ctrl(it){
 
 /* ---- עגלה: נאב + מגירה ---- */
 function renderCart(){
+  refreshCart();
   var cnt=cartCount();
   $("#navTotal").textContent=fmt(subtotal());
   var nc=$("#navCount"); nc.textContent=cnt; nc.hidden=cnt<=0;
